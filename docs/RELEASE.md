@@ -8,7 +8,7 @@ Reconcile the exact committed source on the authorized native release host. Use 
 
 Run `npm ci --no-audit --no-fund`. With the existing company signing credentials loaded through the protected launcher, run `npm run release:candidate`. The script validates the build before opening SDK `withMacKeychain` and nested `withNotaryProfile` wrappers, then builds/signs/notarizes the DMG and ZIP without publishing. The disk image is signed, submitted and stapled inside the same SDK credential wrappers, then its blockmap and update metadata are regenerated from the final bytes. P12 and Apple passwords must never enter command arguments, source, logs or retained plaintext files. The SDK wrappers restore and remove their owned keychains in finally blocks.
 
-The output app is `dist/mac-arm64/MatiQ Copycat.app`. Both native helpers are extra resources in that same app. `npm run verify:release` checks company signatures, hardened runtime, helper signatures, safe entitlements, stapled tickets, Gatekeeper and the app extracted from the ZIP. It writes compact `dist/mac-signature.json` with exact source and artifact hashes.
+The output app is `dist/mac-arm64/MatiQ Walkthru.app`. Both native helpers are extra resources in that same app. `npm run verify:release` checks company signatures, hardened runtime, helper signatures, safe entitlements, stapled tickets, Gatekeeper and the app extracted from the ZIP. It writes compact `dist/mac-signature.json` with exact source and artifact hashes.
 
 With the existing tool signing key loaded through the protected launcher, run `npm run tool:package`. This invokes SDK `pack-app --extra native` on the same already-built app resources, producing `MatiQ-Copycat-VERSION-darwin-arm64.mqt` and matching `.mqt.release.json`. The signed metadata's URL names the intended immutable version release; it is not evidence that the release exists or is available.
 
@@ -22,7 +22,7 @@ The scripts build reviewable candidates only. No public release, signed browser 
 
 ## Released0.1.16 evidence and interruption reproduction
 
-The immutable [0.1.16 release](https://github.com/GoMatiQ-inc/matiq-copycat/releases/tag/v0.1.16) contains signed production source `be5f88dc22a56becbeb07697bf94ad5700668c7c`, extension0.1.13, core qualification receipts and separate actual published-update, Chrome standalone browser-restart and both-form active-native-interruption evidence. These later test-only changes reuse those exact signed artifacts. Historical candidate records below retain their original versions and limits.
+The immutable [0.1.16 release](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/tag/v0.1.16) contains signed production source `be5f88dc22a56becbeb07697bf94ad5700668c7c`, extension0.1.13, core qualification receipts and separate actual published-update, Chrome standalone browser-restart and both-form active-native-interruption evidence. These later test-only changes reuse those exact signed artifacts. Historical candidate records below retain their original versions and limits.
 
 To reproduce active native-capture interruption in the isolated Tart guest, set `GUIDES_NATIVE_TEST_VM=tart`, `GUIDES_TEST_CAPTURE_CRASH=1` and the existing packaged executable, candidate-proof and suite-package variables, then run `node scripts/native-app-test.cjs` under the storage guard, once for each form. The actual selected native fixture receives a click; SIGKILL terminates the recording app. The recorder must exit before fixture cleanup. Reopening must preserve the guide/assets exactly, show a paused interrupted capture, and permit explicit Stop and normal cleanup. Application approval choices are controlled; OS capture mechanisms, helper processes and packaged application are real. This does not qualify live OS permission revocation, display/sleep/window changes or fresh final-version OS-profile setup.
 
@@ -37,7 +37,7 @@ With the actual installed standalone and suite executable paths in `GUIDES_EXECU
 
 With both signed executables, package and candidate proof supplied as above, plus `GUIDES_MIXED_PROJECT` naming an actual captured browser/native portable project, run `node scripts/competing-forms-test.cjs` through the native storage guard. At harness adf85ee, desktop 0.1.2/source d582c20 and suite 0.1.1 pass on macOS 27.0.1 arm64: actual suite Open visibly refuses the live standalone owner; SDK lease, bridge receiver and saved project bytes remain unchanged; no second workspace starts. After normal standalone exit and independent cleanup, suite retry acquires a new owner nonce and imports the intact mixed guide into its distinct data root. Both forms then exit normally and owned processes/listeners are absent. This covers the standalone-first direction with controlled import dialogs. Reverse-direction launch and explicit external-project writer cases remain separate evidence.
 
-Released **0.1.16** also passes the reverse direction at harness **8d6d1edf36626fc4674c4a458b837c8a970bf0c4** on macOS **15.7.7 arm64**, unchanged suite **0.1.1**, SDK/runtime/shell **0.1.3** and Electron **45.2.3**. Run `node scripts/suite-first-ownership-test.cjs` with the same packaged variables and `GUIDES_NATIVE_TEST_VM=tart` under the storage guard. The actual standalone native error identifies MatiQ Solutions as the live owner; acknowledgement exits the refused process. The suite lease, bridge descriptor and saved mixed guide remain unchanged. After actual normal suite exit, standalone opens with a new owner nonce and imports the byte-identical captured project into its distinct data root. Owned processes and listeners are independently absent. Import dialogs are controlled; the native refusal is real. [Qualification receipt](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.16/suite-first-ownership-qualification-0.1.16.json).
+Released **0.1.16** also passes the reverse direction at harness **8d6d1edf36626fc4674c4a458b837c8a970bf0c4** on macOS **15.7.7 arm64**, unchanged suite **0.1.1**, SDK/runtime/shell **0.1.3** and Electron **45.2.3**. Run `node scripts/suite-first-ownership-test.cjs` with the same packaged variables and `GUIDES_NATIVE_TEST_VM=tart` under the storage guard. The actual standalone native error identifies MatiQ Solutions as the live owner; acknowledgement exits the refused process. The suite lease, bridge descriptor and saved mixed guide remain unchanged. After actual normal suite exit, standalone opens with a new owner nonce and imports the byte-identical captured project into its distinct data root. Owned processes and listeners are independently absent. Import dialogs are controlled; the native refusal is real. [Qualification receipt](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.16/suite-first-ownership-qualification-0.1.16.json).
 
 ## Signed candidate tool-update qualification
 
@@ -135,14 +135,14 @@ A real headless Chromium held-save test reproduces desktop Pause leaving hooks a
 
 Both actual public update paths pass on macOS 15.7.7 arm64, SDK/runtime/shell 0.1.3 and Electron 45.2.3. The suite downloads the signed package from the live reviewed catalog, stages it while the old tool runs, refuses unsaved restart, then relaunches suite 0.1.1 without changing its application archive. Standalone uses its unchanged published GitHub feed and native installer. Both preserve the existing captured mixed guide, stable identities and screenshot assets, and remain editable after restart. Standalone additionally quits normally and reopens before editing. Owned processes, native installer helpers and loopback listeners are independently cleaned.
 
-[Exact source/version receipts](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.18/released-update-qualification-0.1.16-to-0.1.18.json) identify suite harness aaf4b17 and standalone harness a262f24; both install the same released source aaf4b17. Earlier standalone failures requested quit immediately after acquiring the data lease, before activation finished. A private failure screenshot shows the SDK correctly refusing with “Wait for the tool to finish opening.” The final fixture allows five seconds for activation before testing normal quit, and retains actual exit/cleanup requirements. Speculative AppKit/native AX readiness attempts were removed. No shipped application or SDK changes were needed.
+[Exact source/version receipts](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.18/released-update-qualification-0.1.16-to-0.1.18.json) identify suite harness aaf4b17 and standalone harness a262f24; both install the same released source aaf4b17. Earlier standalone failures requested quit immediately after acquiring the data lease, before activation finished. A private failure screenshot shows the SDK correctly refusing with “Wait for the tool to finish opening.” The final fixture allows five seconds for activation before testing normal quit, and retains actual exit/cleanup requirements. Speculative AppKit/native AX readiness attempts were removed. No shipped application or SDK changes were needed.
 
 These receipts do not qualify OS permission revocation, signed persistent browser distribution, or broader display/sleep combinations.
 
 
 ## Actual standalone Accessibility revocation on 0.1.18
 
-[Normal-launch revocation receipt](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.18/accessibility-revocation-standalone-0.1.18.json) qualifies the signed standalone on macOS15.7.7 arm64 in Tart, source aaf4b17, SDK/runtime/shell0.1.3 and Electron45.2.3. The app is opened through LaunchServices, with renderer-only test inspection. It captures a real selected-window click/screenshot/control label. Revoking Accessibility through actual System Settings authentication changes the independently read authorization record from granted to denied. Capture visibly pauses, the native recorder exits before fixture cleanup, the guide/assets remain identical, and a later real click adds no step. The grant is restored through the native UI. Normal app, controlled target, owned Settings and test listener cleanup are verified.
+[Normal-launch revocation receipt](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.18/accessibility-revocation-standalone-0.1.18.json) qualifies the signed standalone on macOS15.7.7 arm64 in Tart, source aaf4b17, SDK/runtime/shell0.1.3 and Electron45.2.3. The app is opened through LaunchServices, with renderer-only test inspection. It captures a real selected-window click/screenshot/control label. Revoking Accessibility through actual System Settings authentication changes the independently read authorization record from granted to denied. Capture visibly pauses, the native recorder exits before fixture cleanup, the guide/assets remain identical, and a later real click adds no step. The grant is restored through the native UI. Normal app, controlled target, owned Settings and test listener cleanup are verified.
 
 Direct test-runner launches continued recording despite the application's denied authorization record, so that experiment is not denied-permission qualification. Use a normal Finder/LaunchServices launch to test OS attribution; a Settings switch value alone is insufficient. No account changes, authorization database writes or credential values are part of the published evidence. The evidence includes exact harness hashes and effective permission timestamps. Suite attribution, Screen Recording revocation, fresh OS-profile setup and post-restoration explicit resume remain unqualified by this receipt.
 
@@ -151,7 +151,7 @@ To reproduce manually in the isolated macOS test environment: open the signed ap
 
 ## Actual suite Accessibility revocation and restored-permission resume
 
-The [suite 0.1.18 revocation receipt](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.18/accessibility-revocation-suite-0.1.18.json) now qualifies the suite permission identity separately from standalone. The same signed suite 0.1.1 is installed in an isolated user Applications location and opened through LaunchServices; application archive SHA256 remains2f5b2bda3d0759870fbe8853b52b7e264123c9ee81a733619c58ec9e6558c77e. Tool source remainsaaf4b17, SDK/runtime/shell0.1.3 and Electron45.2.3.
+The [suite 0.1.18 revocation receipt](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.18/accessibility-revocation-suite-0.1.18.json) now qualifies the suite permission identity separately from standalone. The same signed suite 0.1.1 is installed in an isolated user Applications location and opened through LaunchServices; application archive SHA256 remains2f5b2bda3d0759870fbe8853b52b7e264123c9ee81a733619c58ec9e6558c77e. Tool source remainsaaf4b17, SDK/runtime/shell0.1.3 and Electron45.2.3.
 
 Native Settings authorization changes the independently read suite grant from2 to0 and back to2. Actual capture visibly pauses, the recorder exits before fixture cleanup, guide/assets remain identical and a later actual click adds no step. After restoration the fixture explicitly verifies paused state and no recorder, then resumes capture and adds one real screenshot while preserving the prior step/asset. Normal Stop, suite exit, controlled target exit, owned Settings exit and listener absence pass; both original application grants are independently confirmed restored.
 
@@ -160,14 +160,14 @@ An earlier setup attempt was blocked by an outstanding native capture approval a
 
 ## Actual Screen Recording revocation on 0.1.18
 
-[Both-form receipt](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.18/screen-recording-revocation-0.1.18.json) identifies the exact app source, OS, SDK/runtime/shell, Electron, private harness/controller hashes and effective permission timestamps. Both normal LaunchServices forms capture a meaningful selected-window step before native grant revocation. Actual clicks under independently confirmed denial add no step/image; capture pauses and its recorder exits. Guide/assets remain identical. Native restoration leaves capture paused; suite explicit resume adds a new real screenshot and preserves prior content. Stop, normal exits, owned listener cleanup and all four original permission grants are verified.
+[Both-form receipt](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.18/screen-recording-revocation-0.1.18.json) identifies the exact app source, OS, SDK/runtime/shell, Electron, private harness/controller hashes and effective permission timestamps. Both normal LaunchServices forms capture a meaningful selected-window step before native grant revocation. Actual clicks under independently confirmed denial add no step/image; capture pauses and its recorder exits. Guide/assets remain identical. Native restoration leaves capture paused; suite explicit resume adds a new real screenshot and preserves prior content. Stop, normal exits, owned listener cleanup and all four original permission grants are verified.
 
 Initial controller attempts are retained as failures: a native outline column was included in the selector, permission state was read before transition completion, and a buffered operator reader delayed a restoration request. Final execution uses actual rows, bounded effective-state settling and immediate draining of complete control messages. No application/SDK/runtime/package changes were required. Fresh OS-profile setup and broader display/sleep qualification remain separate.
 
 
 ## Fresh app data, first-use permissions and current marketplace install
 
-[Combined first-use evidence](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.18/first-use-permissions-0.1.18.json) identifies exact released source aaf4b17, signed artifact hashes, macOS 15.7.7 arm64, SDK/runtime/shell 0.1.3, Electron 45.2.3, native decisions, controller hashes and cleanup. Both forms complete actual Screen Recording Deny/Grant and Accessibility Deny/Grant paths before the first real native screenshot. Denial leaves no screenshots or recorder, grant remains paused until explicit Start, and the same guide edits/saves.
+[Combined first-use evidence](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.18/first-use-permissions-0.1.18.json) identifies exact released source aaf4b17, signed artifact hashes, macOS 15.7.7 arm64, SDK/runtime/shell 0.1.3, Electron 45.2.3, native decisions, controller hashes and cleanup. Both forms complete actual Screen Recording Deny/Grant and Accessibility Deny/Grant paths before the first real native screenshot. Denial leaves no screenshots or recorder, grant remains paused until explicit Start, and the same guide edits/saves.
 
 This is fresh app data plus supported per-app OS decision resets in the existing OS user. It does not claim a pristine macOS user. The suite additionally verifies actual live marketplace 0.1.18 listing and capability-review cancellation without installation, followed by explicit real signed download, exact source verification and hosted tool use. The suite application remains 0.1.1 with unchanged bytes.
 
@@ -176,7 +176,7 @@ The first suite attempt failed when the read-only authorization observer encount
 
 ## Required setup and recording Quit — released 0.1.24
 
-[The immutable release](https://github.com/GoMatiQ-inc/matiq-copycat/releases/tag/v0.1.24)
+[The immutable release](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/tag/v0.1.24)
 ships signed source `07804bc10cc50c5f51b887a3a07bf1b32b73af82`, SDK/runtime/shell
 0.1.7, Electron 45.2.3 and unchanged project dataVersion 1. Both forms use the
 same tool-owned persisted setup definitions and shared SDK presentation/native
@@ -193,7 +193,7 @@ until actual Cancel; ordinary navigation retains the 800ms streamed transition.
 It retains pending-transition, no-later-screenshot and preserved-assets assertions.
 No product rebuild was needed for these fixture-only corrections.
 
-[Qualification receipt](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.24/packaged-qualification-0.1.24.json)
+[Qualification receipt](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.24/packaged-qualification-0.1.24.json)
 records each exact source/harness and its limits. Public Marketplace install and
 released update receipts are separate from local signed SDK installation tests.
 For the current Marketplace fixture, supply the independently verified suite
@@ -207,7 +207,7 @@ advertise a qualified automatic standalone migration. Developer extensions,
 controlled dialogs, fresh OS permissions and other platform/OS/display cases
 retain their explicit qualification limits.
 
-[Published Marketplace and update evidence](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.24/released-marketplace-qualification-0.1.24.json)
+[Published Marketplace and update evidence](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.24/released-marketplace-qualification-0.1.24.json)
 now verifies actual public signed catalog/package downloads in suite0.1.3:
 browsing installs nothing, cancelled approval keeps the tool absent, explicit
 Install opens the released tool and saves a controlled mixed project. The real

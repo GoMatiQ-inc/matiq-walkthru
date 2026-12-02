@@ -83,7 +83,7 @@ async function main(){
   fixture.stdin.write('workflow-paste\n');const paste=await nextFixture('pasted');assert.equal(paste.restored,true,'Actual Paste must restore the controlled text.');await count(++total);assert.equal(project.guide.steps.at(-1).instruction,'Paste');
   if(actualApp){
    const pid=helperOwned[0].pid;
-   const source='var p=Application("System Events").processes.whose({unixId:'+pid+'})()[0];var items=[];for(var b of p.menuBars())items=items.concat(b.menuBarItems());var item=items.find(x=>{try{return String(x.name()).includes("Copycat");}catch{return false;}});if(!item)throw Error("Owned recording menu-bar item is missing.");item.click();delay(.2);item.menus[0].menuItems.byName("Pause recording").click();';
+   const source='var p=Application("System Events").processes.whose({unixId:'+pid+'})()[0];var items=[];for(var b of p.menuBars())items=items.concat(b.menuBarItems());var item=items.find(x=>{try{return String(x.name()).includes("Walkthru");}catch{return false;}});if(!item)throw Error("Owned recording menu-bar item is missing.");item.click();delay(.2);item.menus[0].menuItems.byName("Pause recording").click();';
    execFileSync('/usr/bin/osascript',['-l','JavaScript','-e',source],{timeout:10000,stdio:'pipe'});
    await editor.waitForFunction(()=>document.querySelector('#capture-status').textContent.includes('capture paused'));
    for(const row of helperOwned)await verifyStopped(row);helperOwned=[];

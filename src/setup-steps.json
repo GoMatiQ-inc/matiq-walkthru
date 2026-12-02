@@ -36,7 +36,7 @@
   {
     "id": "accessibility",
     "title": "Allow Accessibility",
-    "body": "Enable Accessibility for {app} so Copycat can identify controls and describe workflow actions. Normal typed characters are not stored as instructions.",
+    "body": "Enable Accessibility for {app} so Walkthru can identify controls and describe workflow actions. Normal typed characters are not stored as instructions.",
     "kind": "check",
     "permission": true,
     "action": "Check Accessibility",
@@ -84,7 +84,7 @@
   },
   {
     "id": "ready",
-    "title": "Ready to use Copycat",
+    "title": "Ready to use Walkthru",
     "body": "Required setup is finished. You can revisit settings later; recording still requires your explicit Start.",
     "kind": "summary"
   }

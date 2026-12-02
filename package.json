@@ -1,7 +1,7 @@
 {
-  "name": "matiq-copycat",
-  "productName": "MatiQ Copycat",
-  "version": "0.1.24",
+  "name": "matiq-walkthru",
+  "productName": "MatiQ Walkthru",
+  "version": "0.1.25",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
@@ -43,7 +43,7 @@
   },
   "build": {
     "appId": "com.matiq.guides",
-    "productName": "MatiQ Copycat",
+    "productName": "MatiQ Walkthru",
     "icon": "node_modules/@matiq-solutions/shell/assets/app-icon.png",
     "mac": {
       "icon": "node_modules/@matiq-solutions/shell/assets/app-icon.icns",
@@ -73,7 +73,7 @@
       {
         "provider": "github",
         "owner": "GoMatiQ-inc",
-        "repo": "matiq-copycat"
+        "repo": "matiq-walkthru"
       }
     ],
     "extraResources": [

@@ -1,14 +1,14 @@
 <p><a href="https://matiqinc.com"><img src="https://raw.githubusercontent.com/GoMatiQ-inc/.github/main/assets/github-banner.svg" alt="MatiQ Inc. Progress has a purpose." width="880"></a></p>
 
-# MatiQ Copycat
+# MatiQ Walkthru
 
-[MatiQ Inc](https://matiqinc.com) · [Downloads](https://github.com/GoMatiQ-inc/matiq-copycat/releases) · [Documentation](docs/PROJECT-FORMAT.md) · [Report an issue](https://github.com/GoMatiQ-inc/matiq-copycat/issues) · [License](LICENSE)
+[MatiQ Inc](https://matiqinc.com) · [Downloads](https://github.com/GoMatiQ-inc/matiq-walkthru/releases) · [Documentation](docs/PROJECT-FORMAT.md) · [Report an issue](https://github.com/GoMatiQ-inc/matiq-walkthru/issues) · [License](LICENSE)
 
 A local-first workflow-documentation tool for MatiQ Solutions. Capture a browser or desktop workflow, then review and edit its illustrated steps and save or export the guide.
 
 **Released 0.1.24** adds required first-run setup and safe recording Quit.
-[Download the signed Apple Silicon Mac DMG](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.24/MatiQ-Copycat-0.1.24-mac-arm64.dmg),
-or explicitly install Copycat in MatiQ Solutions Marketplace. Use **Solutions
+[Download the signed Apple Silicon Mac DMG](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.24/MatiQ-Copycat-0.1.24-mac-arm64.dmg),
+or explicitly install Walkthru in MatiQ Solutions Marketplace. Use **Solutions
 0.1.3 or newer** for hosted recording Quit.
 
 Click **Record desktop**, work across apps and browser windows, then stop, edit
@@ -28,13 +28,13 @@ recording Quit cancellation/save failure/retry, selected-window movement,
 Chrome/TextEdit mixed capture, all six Chrome/Edge/Firefox and standalone/suite
 journeys, portable project round trips, independent HTML/Markdown/PDF inspection,
 redactions, interrupted-save recovery and owned process/listener cleanup.
-[Exact source, harnesses and limits](https://github.com/GoMatiQ-inc/matiq-copycat/releases/download/v0.1.24/packaged-qualification-0.1.24.json).
+[Exact source, harnesses and limits](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.24/packaged-qualification-0.1.24.json).
 Application approval/file dialogs are controlled fixtures. Fresh OS grant/revoke
 decisions, sleep/lock, display hotplug and public browser-store distribution
 remain separate qualification. No Windows, Linux, Intel Mac or Safari support is
 advertised by this release.
 
-Copycat uses MatiQ Solutions **SDK/runtime/shell 0.1.7** and Electron **45.2.3**.
+Walkthru uses MatiQ Solutions **SDK/runtime/shell 0.1.7** and Electron **45.2.3**.
 One implementation produces the standalone app and signed suite package.
 Project dataVersion 1 and existing guide/image identities are preserved.
 

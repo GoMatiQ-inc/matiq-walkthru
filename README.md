@@ -6,8 +6,8 @@
 
 A local-first workflow-documentation tool for MatiQ Solutions. Capture a browser or desktop workflow, then review and edit its illustrated steps and save or export the guide.
 
-**Released 0.1.24** adds required first-run setup and safe recording Quit.
-[Download the signed Apple Silicon Mac DMG](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.24/MatiQ-Copycat-0.1.24-mac-arm64.dmg),
+**Released 0.1.25** renames Copycat to **MatiQ Walkthru**, preserving existing guides, setup, recording and editing. The repository is now `matiq-walkthru`.
+[Download the signed Apple Silicon Mac DMG](https://github.com/GoMatiQ-inc/matiq-walkthru/releases/download/v0.1.25/MatiQ-Walkthru-0.1.25-mac-arm64.dmg),
 or explicitly install Walkthru in MatiQ Solutions Marketplace. Use **Solutions
 0.1.3 or newer** for hosted recording Quit.
 

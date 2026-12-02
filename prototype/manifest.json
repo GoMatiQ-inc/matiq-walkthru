@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "com.matiq.guides",
-  "name": "Copycat",
+  "name": "Walkthru",
   "workspace": "src/index.html",
   "roots": [
     "src"

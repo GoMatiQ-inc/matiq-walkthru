@@ -1,4 +1,4 @@
-# Copycat setup prototype
+# Walkthru setup prototype
 
 Uses the real `src/` renderer, the exact shared desktop shell, and a simulated
 bridge. The shared `setup-preview.js` helper renders tool-owned setup steps

@@ -139,5 +139,5 @@ $('settings-nav').onclick=()=>{$('library').hidden=true;$('editor').hidden=true;
 const setupRequest=(command,args={})=>request('setup',{command,...args});
 const definition=await setupRequest('state');
 const steps=definition.steps.map(step=>({...step,body:step.body.replaceAll('{app}',definition.applicationName),...(step.help?{help:step.help.replaceAll('{app}',definition.applicationName)}:{})}));
-setupController=await mountSetup({name:'Copycat',steps,api:{read:()=>setupRequest('state'),review:(id,value)=>setupRequest('review',{id,value}),check:id=>setupRequest('check',{id}),progress:step=>setupRequest('progress',{step}),complete:()=>setupRequest('complete'),reopen:()=>setupRequest('reopen')},onComplete:async()=>{accept(await request('state'));await list();}});
+setupController=await mountSetup({name:'Walkthru',steps,api:{read:()=>setupRequest('state'),review:(id,value)=>setupRequest('review',{id,value}),check:id=>setupRequest('check',{id}),progress:step=>setupRequest('progress',{step}),complete:()=>setupRequest('complete'),reopen:()=>setupRequest('reopen')},onComplete:async()=>{accept(await request('state'));await list();}});
 $('review-setup').onclick=()=>setupController.open().catch(message);

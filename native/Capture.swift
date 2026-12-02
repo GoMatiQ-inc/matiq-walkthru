@@ -423,8 +423,8 @@ let geometryWarning = "The selected window moved or resized while its screenshot
                 Task { @MainActor in self?.stop() }
             }
             let item = NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
-            item.button?.title = "● Copycat"
-            item.button?.setAccessibilityLabel("Copycat is recording the desktop")
+            item.button?.title = "● Walkthru"
+            item.button?.setAccessibilityLabel("Walkthru is recording the desktop")
             let menu = NSMenu()
             for (title,selector) in [("Pause recording",#selector(pause)),("Finish guide",#selector(finish)),("Cancel capture",#selector(cancel))] {
                 let row = NSMenuItem(title:title,action:selector,keyEquivalent:"");row.target = self;menu.addItem(row)
@@ -448,7 +448,7 @@ let geometryWarning = "The selected window moved or resized while its screenshot
         if command != "cancel" { flush() };pending = nil;gesture = nil
         for observer in observers { NSWorkspace.shared.notificationCenter.removeObserver(observer) };observers = []
         if let observer = screenObserver { NotificationCenter.default.removeObserver(observer) };screenObserver = nil
-        statusItem?.button?.title = "Stopping Copycat…"
+        statusItem?.button?.title = "Stopping Walkthru…"
         statusItem?.menu = nil
         for frame in frames { frame.stopped = true;frame.image = nil }
         if let reason = reason { send(["type":"issue","reason":reason]) }

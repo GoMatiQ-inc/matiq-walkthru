@@ -6,7 +6,7 @@ async function executable(host){
   const file=path.join(base,'native/guides-capture');
   try{const stat=await fs.lstat(file);if(stat.isFile()&&!stat.isSymbolicLink()){await fs.access(file,fs.constants.X_OK);return file;}}catch(error){if(error.code!=='ENOENT')throw error;}
  }
- throw Error('The native capture helper is missing. Reinstall a verified complete MatiQ Copycat package.');
+ throw Error('The native capture helper is missing. Reinstall a verified complete MatiQ Walkthru package.');
 }
 function launch(program,args,onMessage){
  const child=spawn(program,args,{stdio:['pipe','pipe','ignore']});let tail=Buffer.alloc(0),failure=null;
@@ -30,8 +30,8 @@ function launch(program,args,onMessage){
  async function stop(){
   if(child.exitCode!==null||child.signalCode!==null){await exited;return;}
   child.stdin.end('stop\n');
-  let timer;try{await Promise.race([exited,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Native capture did not stop. Retry cleanup before closing Copycat.')),5000);})]);}
-  catch(error){child.kill('SIGKILL');let deadline;try{await Promise.race([exited.catch(()=>{}),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('The native helper is still present after forced stop. Keep Copycat open and retry cleanup.')),2000);})]);}finally{clearTimeout(deadline);}throw error;}finally{clearTimeout(timer);}
+  let timer;try{await Promise.race([exited,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Native capture did not stop. Retry cleanup before closing Walkthru.')),5000);})]);}
+  catch(error){child.kill('SIGKILL');let deadline;try{await Promise.race([exited.catch(()=>{}),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('The native helper is still present after forced stop. Keep Walkthru open and retry cleanup.')),2000);})]);}finally{clearTimeout(deadline);}throw error;}finally{clearTimeout(timer);}
  }
  return {child,exited,stop};
 }

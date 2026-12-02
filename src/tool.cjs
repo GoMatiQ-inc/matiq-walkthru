@@ -26,10 +26,10 @@ exports.activate = async host => {
   async function captureWrite(next){saveState='saving';notify();try{await P.atomicWrite(file,next);current=next;stateRevision++;saveState='saved';dirty=false;failure='';notify();}catch(error){saveState='failed';failure='Capture was not saved. Reconnect and retry the pending step: '+error.message;notify();throw Error(failure);}}
   async function captureControl(command,reason=''){if(command==='stop'||command==='cancel')finishPending=false;if(!current)throw Error('Create or open a guide first.');await captureWrite(command==='start'?C.begin(current):C.transition(current,command,reason));return snapshot();}
   async function endWork(){working=false;const reason=pendingInterruption;pendingInterruption=null;if(reason&&activeCapture()){working=true;try{await captureWrite(current.capture.phase==='recording'?C.transition(current,'pause',reason):C.warn(current,reason));}finally{working=false;}}}
-  async function quiesceBrowser(reason='Copycat is closing. Browser capture stopped; reopen and explicitly resume when ready.'){
+  async function quiesceBrowser(reason='Walkthru is closing. Browser capture stopped; reopen and explicitly resume when ready.'){
     if(quiesce)return quiesce.promise;
     if(!browserOwner||browserOwner.socket.destroyed||!activeCapture()||current.capture.source==='desktop')return;
-    let timer;const confirmation=new Promise((resolve,reject)=>{quiesce={id:randomUUID(),resolve};timer=setTimeout(()=>reject(Error('The browser did not confirm that capture stopped. Reconnect it and retry the capture control or closing Copycat.')),5000);bridge.broadcast({type:'pause-request',control:quiesce.id,reason});});quiesce.promise=confirmation;
+    let timer;const confirmation=new Promise((resolve,reject)=>{quiesce={id:randomUUID(),resolve};timer=setTimeout(()=>reject(Error('The browser did not confirm that capture stopped. Reconnect it and retry the capture control or closing Walkthru.')),5000);bridge.broadcast({type:'pause-request',control:quiesce.id,reason});});quiesce.promise=confirmation;
     try{await confirmation;}finally{clearTimeout(timer);quiesce=null;}
   }
   async function enableBridge(){
@@ -38,20 +38,20 @@ exports.activate = async host => {
       disconnect:async client=>{if(browserOwner!==client)return;quiesce?.resolve();browserOwner=null;finishPending=false;if(disposing)return;if(current?.capture?.phase==='recording'&&current.capture.source!=='desktop'){if(working){pendingInterruption='The browser disconnected during an operation. Recording stopped; reconnect and review pending steps.';failure=pendingInterruption;notify();return;}working=true;try{await captureControl('pause','Browser disconnected. Recording stopped; reconnect and review pending steps.');}finally{await endWork();}}notify();},
       receive:async(message,client)=>{
         if(message.type==='quiesced'&&client===browserOwner&&quiesce?.id===message.control){quiesce.resolve();return {acknowledged:true};}
-        if(disposing||disposed)throw Error('Copycat is closing. Reopen it before reconnecting.');
+        if(disposing||disposed)throw Error('Walkthru is closing. Reopen it before reconnecting.');
         if(message.type==='status')return browserStatus();
         if(message.type==='select'){if(message.receiver!==bridge.receiver)throw Error('Choose the currently displayed receiving instance.');if(browserOwner&&browserOwner!==client)throw Error('Another browser owns this capture. Stop or disconnect it before selecting this browser.');browserOwner=client;finishPending=false;notify();return browserStatus();}
         if(browserOwner!==client||message.receiver!==bridge.receiver)throw Error('Select this receiving instance explicitly before recording.');
-        if(activeCapture()&&current.capture.source==='desktop')throw Error('Desktop capture owns this guide. Stop it in Copycat before recording browser actions.');
-        if(exportUnlock)throw Error('Retry export cleanup in Copycat before recording.');
-        if(working)throw Error('Copycat is saving or awaiting a dialog. Retry the unacknowledged action shortly.');working=true;
+        if(activeCapture()&&current.capture.source==='desktop')throw Error('Desktop capture owns this guide. Stop it in Walkthru before recording browser actions.');
+        if(exportUnlock)throw Error('Retry export cleanup in Walkthru before recording.');
+        if(working)throw Error('Walkthru is saving or awaiting a dialog. Retry the unacknowledged action shortly.');working=true;
         try{
           if(message.type==='start'){await setup.assertReady();if(dirty||await host.view.webContents.executeJavaScript('Boolean(window.guidesDirty)'))throw Error('Save the current guide before starting capture.');if(!current)throw Error('Create or open a guide in the desktop app first.');const origin=P.httpOrigin(message.origin,'Select a normal HTTP(S) browser page.');const approval=await dialog.showMessageBox(host.window,{type:'question',message:'Record this browser workflow?',detail:`Append steps from the selected tab at ${origin} to “${current.guide.title}”. Screenshots may contain sensitive information. Review and redact before sharing.`,buttons:['Cancel','Start capture'],cancelId:0,defaultId:0});if(approval.response!==1)throw Error('Capture was not started.');if(client.socket.destroyed||browserOwner!==client)throw Error('The browser disconnected before approval. Capture did not start; reconnect and try again.');await captureControl('start');await endWork();return browserStatus();}
           if(message.type==='step'){const result=C.append(current,message.event);if(!result.duplicate)await captureWrite(result.project);await endWork();return {revision:stateRevision,session:current.capture.id,ack:message.event.sequence,id:message.event.id};}
           if(message.type==='control'&&['pause','resume','stop','cancel'].includes(message.command)){const expected={pause:'paused',resume:'recording',stop:'stopped',cancel:'cancelled'}[message.command];if(current?.capture?.phase===expected)return browserStatus();await captureControl(message.command);await endWork();return browserStatus();}
           if(message.type==='warning'){await captureWrite(C.warn(current,message.reason));await endWork();return browserStatus();}
           if(message.type==='issue'){if(!activeCapture())throw Error('No active capture.');const reason=String(message.reason||'Capture interrupted. Review the guide before continuing.').slice(0,1000);const next=current.capture.phase==='recording'?C.transition(current,'pause',reason):C.warn(current,reason);await captureWrite(next);await endWork();return browserStatus();}
-          throw Error('Unsupported Copycat bridge command.');
+          throw Error('Unsupported Walkthru bridge command.');
         }finally{await endWork();}
       }});notify();
   }
@@ -73,7 +73,7 @@ exports.activate = async host => {
           working=true;
           try{await captureWrite(current.capture.phase==='recording'?C.transition(current,'pause',error.message):C.warn(current,error.message));}finally{await endWork();}
         }
-      }catch(cleanup){failure='Desktop capture cleanup failed. Retry pause or closing Copycat: '+cleanup.message;notify();}
+      }catch(cleanup){failure='Desktop capture cleanup failed. Retry pause or closing Walkthru: '+cleanup.message;notify();}
       finally{desktopInterrupting=null;}
     })();
   }
@@ -134,7 +134,7 @@ exports.activate = async host => {
     return P.compact(result);
   }
   host.handle('com.matiq.guides:request',async(name,args)=>{
-    if(disposed||disposing)throw Error('Reopen Copycat before continuing.');
+    if(disposed||disposing)throw Error('Reopen Walkthru before continuing.');
     if(name==='state')return snapshot();
     if(name==='setup'){
       if(!args||typeof args!=='object')throw Error('Choose a setup action.');
@@ -163,8 +163,8 @@ exports.activate = async host => {
     if(name==='dirty'){if(activeCapture())throw Error('Stop capture before editing steps.');dirty=true;saveState='unsaved';return;}
     if(name==='capture-control'&&args==='stop'&&activeCapture()&&current.capture.source!=='desktop'&&browserOwner&&!browserOwner.socket.destroyed){if(!finishPending){finishPending=true;bridge.broadcast({type:'finish-request'});notify();}return snapshot();}
     if(name==='capture-control'&&['pause','cancel'].includes(args)&&activeCapture()&&current.capture.source!=='desktop'&&browserOwner&&!browserOwner.socket.destroyed){
-      await quiesceBrowser(args==='pause'?'Capture paused from Copycat. Explicitly resume from the selected browser tab when ready.':'Capture cancellation requested from Copycat. Recording stopped while pending delivery settles.');
-      if(disposing||disposed)throw Error('Copycat is closing. Capture has stopped; reopen it before continuing.');
+      await quiesceBrowser(args==='pause'?'Capture paused from Walkthru. Explicitly resume from the selected browser tab when ready.':'Capture cancellation requested from Walkthru. Recording stopped while pending delivery settles.');
+      if(disposing||disposed)throw Error('Walkthru is closing. Capture has stopped; reopen it before continuing.');
       if(args==='pause'&&current.capture.phase==='paused')return snapshot();
       if(working)throw Error('Capture stopped. Wait for the current save to finish, then retry the control.');working=true;
       try{await captureControl(args);return snapshot();}finally{await endWork();}
@@ -177,7 +177,7 @@ exports.activate = async host => {
       if(name==='bridge-install'){return require('./bridge-install.cjs').install({host,browser:args});}
       if(name==='desktop-list'){
         if(activeCapture()&&current.capture.phase==='recording')throw Error('Pause or stop capture before selecting another window.');
-        const choice=await dialog.showMessageBox(host.window,{type:'info',message:'Select a desktop workflow window',detail:'Copycat will request Screen Recording permission to list windows. Recording starts only after you choose a window and approve it. Browser workflows use the extension instead.',buttons:['Cancel','Choose window'],cancelId:0,defaultId:0});
+        const choice=await dialog.showMessageBox(host.window,{type:'info',message:'Select a desktop workflow window',detail:'Walkthru will request Screen Recording permission to list windows. Recording starts only after you choose a window and approve it. Browser workflows use the extension instead.',buttons:['Cancel','Choose window'],cancelId:0,defaultId:0});
         desktopChoices=choice.response===1?await D.list(host):[];return desktopChoices;
       }
       if(name==='desktop-workflow'){
@@ -260,13 +260,13 @@ exports.activate = async host => {
         try{output.webContents.setWindowOpenHandler(()=>({action:'deny'}));await output.loadURL('data:text/html;charset=utf-8,'+encodeURIComponent(documentation(flat,warnings)));await output.webContents.executeJavaScript('Promise.all(Array.from(document.images,image=>image.decode()))');await P.atomicBytes(target,await output.webContents.printToPDF({printBackground:true,preferCSSPageSize:true}));return {saved:true};}finally{output.destroy();windows.delete(output);}
         }finally{await cleanupExport();}
       }
-      throw Error('Unknown Copycat command. Reopen the workspace and retry.');
+      throw Error('Unknown Walkthru command. Reopen the workspace and retry.');
     }finally{await endWork();}
   });
   await host.view.webContents.loadFile(path.join(host.resourceDir,'src/index.html'));
-  async function toolStatus(){if(disposed)return {busy:false};const rendererDirty=await host.view.webContents.executeJavaScript('Boolean(window.guidesDirty)');return {recording:!!activeCapture(),busy:updates.busy()||working||dirty||rendererDirty||!!activeCapture()||!!exportUnlock||saveState==='failed',reason:updates.busy()?updates.reason():activeCapture()?'Stop or cancel the current capture before closing or restarting.':saveState==='failed'?'Retry the failed save before closing.':working?'Finish the current Copycat save, dialog or export.':exportUnlock?'Retry export destination cleanup before closing or restarting.':dirty||rendererDirty?'Save the current guide before closing or restarting.':'',background:!!activeCapture()};}
+  async function toolStatus(){if(disposed)return {busy:false};const rendererDirty=await host.view.webContents.executeJavaScript('Boolean(window.guidesDirty)');return {recording:!!activeCapture(),busy:updates.busy()||working||dirty||rendererDirty||!!activeCapture()||!!exportUnlock||saveState==='failed',reason:updates.busy()?updates.reason():activeCapture()?'Stop or cancel the current capture before closing or restarting.':saveState==='failed'?'Retry the failed save before closing.':working?'Finish the current Walkthru save, dialog or export.':exportUnlock?'Retry export destination cleanup before closing or restarting.':dirty||rendererDirty?'Save the current guide before closing or restarting.':'',background:!!activeCapture()};}
   async function stopAndSave(){
-    if(working)throw Error('Wait for the current Copycat save or dialog to finish, then retry Quit.');
+    if(working)throw Error('Wait for the current Walkthru save or dialog to finish, then retry Quit.');
     if(activeCapture()){
       if(current.capture.source==='desktop'){
         await stopDesktop();if(desktopInterrupting)await desktopInterrupting;
@@ -275,14 +275,14 @@ exports.activate = async host => {
         finishPending=true;bridge.broadcast({type:'finish-request'});
         const deadline=Date.now()+30000;
         while(activeCapture()&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,50));
-        if(activeCapture()){finishPending=false;throw Error('The browser has not finished delivering its steps. Keep Copycat open, reconnect it and retry Quit.');}
+        if(activeCapture()){finishPending=false;throw Error('The browser has not finished delivering its steps. Keep Walkthru open, reconnect it and retry Quit.');}
       }else{
-        throw Error('The browser disconnected with capture pending. Reconnect and stop capture, or explicitly finish with saved steps in Copycat before quitting.');
+        throw Error('The browser disconnected with capture pending. Reconnect and stop capture, or explicitly finish with saved steps in Walkthru before quitting.');
       }
     }
     if(dirty||await host.view.webContents.executeJavaScript('Boolean(window.guidesDirty)')){
       const draft=P.validate(await host.view.webContents.executeJavaScript('window.guidesDraftSnapshot()'));
-      if(!current||draft.guide.id!==current.guide.id)throw Error('Guide ownership changed. Keep Copycat open and save the intended guide before quitting.');
+      if(!current||draft.guide.id!==current.guide.id)throw Error('Guide ownership changed. Keep Walkthru open and save the intended guide before quitting.');
       current=draft;await save();notify();await host.view.webContents.executeJavaScript('window.guidesDirty=false');
     }
     await setup.idle();
@@ -292,15 +292,15 @@ exports.activate = async host => {
     stopAndSave,
     async dispose(){
       if(disposed)return;
-      if(working)throw Error('Wait for the current save or native dialog to finish, then retry closing Copycat.');
+      if(working)throw Error('Wait for the current save or native dialog to finish, then retry closing Walkthru.');
       await cleanupExport();
       disposing=true;
       try{
         await stopDesktop();if(desktopInterrupting)await desktopInterrupting;
         await quiesceBrowser();
         const rendererDirty=await host.view.webContents.executeJavaScript('Boolean(window.guidesDirty)');
-        if((dirty||rendererDirty)&&current){const draft=P.validate(await host.view.webContents.executeJavaScript('window.guidesDraftSnapshot()'));if(draft.guide.id!==current.guide.id)throw Error('The pending edit identity changed. Keep Copycat open and save a recovered project before retrying closure.');await P.atomicWrite(file+'.draft',draft);}
-        if(current?.capture?.phase==='recording')await captureWrite(C.transition(current,'pause',(pendingInterruption?pendingInterruption+' ':'')+'Copycat closed during capture. Reconnect explicitly and review pending steps before continuing.'));
+        if((dirty||rendererDirty)&&current){const draft=P.validate(await host.view.webContents.executeJavaScript('window.guidesDraftSnapshot()'));if(draft.guide.id!==current.guide.id)throw Error('The pending edit identity changed. Keep Walkthru open and save a recovered project before retrying closure.');await P.atomicWrite(file+'.draft',draft);}
+        if(current?.capture?.phase==='recording')await captureWrite(C.transition(current,'pause',(pendingInterruption?pendingInterruption+' ':'')+'Walkthru closed during capture. Reconnect explicitly and review pending steps before continuing.'));
         if(bridge){await bridge.dispose();bridge=null;browserOwner=null;}
         await host.view.webContents.executeJavaScript('window.guidesDispose()');for(const win of windows){win.destroy();windows.delete(win);}await updates.dispose();await closeProject();disposed=true;
       }finally{disposing=false;}

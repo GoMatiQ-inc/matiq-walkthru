@@ -1,7 +1,7 @@
 {
   "status": "approved",
   "approvedBy": "Repository owner",
-  "approvalText": "Apply the setup prototype to Voice and Copycat, update the SDK so all new tools require setup, and finish testing and releasing the Copycat quit fix.",
-  "approvedAt": "2026-11-24T23:50:31.727Z",
-  "digest": "c7ff48719335aae077ababbeb5b0e6506a3ec1150812e0700a919267e3f48f28"
+  "approvalText": "can we rename this to MatiQ Walkthru, rename it in the app and rename the repo",
+  "approvedAt": "2026-12-02T04:31:19.282Z",
+  "digest": "8fec98c1878d0994d8f490915853788b3fb1422aa4c274a2079ce078cf5185c8"
 }

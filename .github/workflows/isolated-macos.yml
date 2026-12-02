@@ -1,4 +1,4 @@
-name: Copycat core checks and isolated macOS qualification
+name: Walkthru core checks and isolated macOS qualification
 on:
   push:
     branches: [main]

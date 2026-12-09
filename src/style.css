@@ -12,3 +12,110 @@ body[data-capture-phase=paused] .capture-light{background:#b87b1b}body[data-capt
 .workspace .editor-grid{grid-template-columns:170px minmax(0,1fr);gap:26px}.workspace .step-workspace{max-width:1000px}.workspace #document-cards{display:flex;flex-direction:column;gap:12px}.workspace .document-step{background:white;border:1px solid var(--rule);border-radius:10px;padding:22px 26px}.workspace .document-step.current{border-left:4px solid var(--action)}.workspace .document-step-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.workspace .document-step-heading label{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;color:var(--muted)}.workspace .document-step-heading input{width:17px;height:17px;margin:0}.workspace .document-step-heading button{font-size:13px;min-height:30px;padding:4px 10px}.workspace .inline-instruction{display:block;width:100%;border:0;border-radius:4px;padding:8px 0;text-align:left;background:white;font-size:20px;line-height:1.5;font-weight:600}.workspace .document-image{padding:0;margin-top:14px;width:100%;overflow:hidden;border:0;background:var(--band);min-height:90px}.workspace .document-image img{display:block;max-width:100%;height:auto;margin:auto}.workspace .document-notes{color:var(--muted);white-space:pre-wrap}.workspace .insert-step{align-self:flex-start;border:0;background:transparent;color:var(--action);font-size:13px;padding:4px 12px;min-height:30px}.workspace .selection-actions{position:sticky;top:66px;z-index:3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border:1px solid #b9c9e5;border-radius:8px;background:#edf2fa;margin:12px 0}.workspace .selection-actions strong{margin-right:auto}.workspace .selection-actions button{font-size:13px;padding:6px 10px}.workspace .document-step #instruction{border-color:transparent;font-size:21px;padding:6px 0;resize:vertical}.workspace .document-step #instruction:focus{border-color:var(--rule);padding:6px}.workspace .document-step .screenshot-stage{padding:10px;margin:12px 0}.workspace .document-step .annotation-tools{margin-top:14px}.workspace .document-step .step-actions{margin:10px 0}.workspace .capture-note{margin:12px 0}.workspace .guide-heading{max-width:1000px}@media(max-width:950px){.workspace .editor-grid{grid-template-columns:1fr}.workspace .step-rail{position:static;max-height:170px}.workspace .document-step{padding:16px}.workspace .selection-actions{top:0}}
 
 body[data-recording=true] .capture-note{position:sticky;top:62px;z-index:4}body[data-recording=true] .editor-toolbar{z-index:5}
+
+
+/* ---------- MatiQ Liquid Glass theme overrides ---------- */
+html[data-platform="darwin"],
+html[data-platform="darwin"] body {
+  background: transparent;
+}
+.workspace button {
+  border-color: var(--mq-line, #dcdee3);
+  border-radius: var(--mq-radius-btn, 10px);
+  background: var(--mq-btn-bg, rgba(255, 255, 255, 0.65));
+  color: var(--mq-fg-0, #1b1d21);
+}
+.workspace button:hover:not(:disabled) {
+  background: var(--mq-btn-hover, rgba(20, 40, 80, 0.07));
+  border-color: var(--mq-line-strong, #c7cad1);
+}
+.workspace button.primary,
+.workspace #new-record,
+.workspace #desktop-workflow,
+.workspace #save {
+  background: var(--mq-signal-fill, #2f7af0);
+  color: #ffffff;
+  border-color: transparent;
+}
+.workspace .danger {
+  color: var(--mq-state-crit, #c0453c);
+}
+.workspace input,
+.workspace textarea,
+.workspace select {
+  border-color: var(--mq-line, #dcdee3);
+  border-radius: var(--mq-radius-btn, 10px);
+  background: var(--mq-input-bg, rgba(255, 255, 255, 0.62));
+  color: var(--mq-fg-0, #1b1d21);
+}
+.workspace .guide-card,
+.workspace .document-step {
+  background: var(--mq-card-bg, rgba(255, 255, 255, 0.56));
+  border-color: var(--mq-line, #dcdee3);
+  border-radius: var(--mq-radius-card, 13px);
+  box-shadow: var(--mq-glass-rim, none);
+  color: var(--mq-fg-0, #1b1d21);
+}
+.workspace .document-step.current {
+  border-left-color: var(--mq-signal, #3282ff);
+}
+.workspace .inline-instruction {
+  background: transparent;
+  color: var(--mq-fg-0, #1b1d21);
+}
+.workspace .editor-toolbar {
+  background: var(--mq-glass-backing, rgba(255, 255, 255, 0.86));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom-color: var(--mq-line, #dcdee3);
+}
+.workspace .guide-menu[open] {
+  background: var(--mq-glass-sheen, none), var(--mq-glass-menu, rgba(255, 255, 255, 0.85));
+  backdrop-filter: var(--mq-glass-filter, blur(32px));
+  -webkit-backdrop-filter: var(--mq-glass-filter, blur(32px));
+  border-color: var(--mq-line-strong, #c7cad1);
+  border-radius: var(--mq-radius-card, 13px);
+  box-shadow: var(--mq-glass-edge, none), var(--mq-glass-drop, none);
+}
+.workspace #steps button {
+  background: var(--mq-fill-1, rgba(20, 40, 80, 0.05));
+  color: var(--mq-fg-1, #4a4f57);
+  border-radius: var(--mq-radius-chip, 8px);
+}
+.workspace #steps button[aria-current="true"] {
+  background: var(--mq-active-tint, rgba(50, 130, 255, 0.14));
+  border-color: var(--mq-signal, #3282ff);
+  color: var(--mq-fg-0, #1b1d21);
+}
+.workspace .screenshot-stage,
+.workspace .document-image {
+  background: var(--mq-fill-2, rgba(20, 40, 80, 0.08));
+  border-color: var(--mq-line, #dcdee3);
+  border-radius: var(--mq-radius-card, 13px);
+}
+.workspace .capture-note,
+#sharing-review {
+  background: var(--mq-card-bg, rgba(255, 255, 255, 0.56));
+  border-color: var(--mq-line, #dcdee3);
+  border-radius: var(--mq-radius-card, 13px);
+  color: var(--mq-fg-0, #1b1d21);
+}
+.workspace .selection-actions {
+  background: var(--mq-active-tint, rgba(50, 130, 255, 0.14));
+  border-color: color-mix(in srgb, var(--mq-signal, #3282ff) 40%, transparent);
+  border-radius: var(--mq-radius-card, 13px);
+}
+#message:not(:empty) {
+  background: var(--mq-glass-menu, rgba(44, 58, 92, 0.85));
+  border-left-color: var(--mq-state-warn, #e9a15a);
+  color: var(--mq-fg-0, #1b1d21);
+  border-radius: var(--mq-radius-btn, 10px);
+}
+body[data-recording="true"] .capture-note {
+  background: color-mix(in srgb, var(--mq-state-ok, #34d399) 14%, transparent);
+  border-color: color-mix(in srgb, var(--mq-state-ok, #34d399) 42%, transparent);
+}
+body[data-capture-phase="paused"] .capture-note {
+  background: color-mix(in srgb, var(--mq-state-warn, #e9a15a) 16%, transparent);
+  border-color: color-mix(in srgb, var(--mq-state-warn, #e9a15a) 45%, transparent);
+}

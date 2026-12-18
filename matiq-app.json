@@ -1,0 +1,52 @@
+{
+  "$schema": "https://matiq.dev/schemas/factory-app-manifest.v1.json",
+  "schemaVersion": 1,
+  "id": "com.matiq.guides",
+  "slug": "matiq-walkthru",
+  "name": "MatiQ Walkthru",
+  "version": "0.1.26",
+  "description": "Capture, edit, annotate, and export illustrated desktop and browser walkthroughs locally.",
+  "icon": "src/assets/app-icon.svg",
+  "kind": "native_suite",
+  "entry": "src/index.html",
+  "settingsEntry": "src/index.html#settings",
+  "adapter": "src/tool.cjs",
+  "preload": "src/preload.cjs",
+  "setupSteps": "src/setup-steps.json",
+  "permissionTier": "full_computer_access",
+  "permissions": [
+    {
+      "id": "screen-recording",
+      "label": "Screen Recording",
+      "required": true,
+      "reason": "Capture window screenshots for each recorded workflow step locally."
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility",
+      "required": true,
+      "reason": "Read clicked UI control labels without reading keystrokes or field values."
+    },
+    {
+      "id": "browser-bridge",
+      "label": "Optional Browser Native Bridge",
+      "required": false,
+      "reason": "Connect Chrome, Edge, or Firefox companion extensions for browser tab capture."
+    }
+  ],
+  "capabilities": [
+    "files",
+    "computer",
+    "computer.fs",
+    "computer.process",
+    "fs.pick",
+    "os.notify",
+    "theme"
+  ],
+  "requiredSecrets": [],
+  "requiredConnectors": [],
+  "optInGlassTheme": true,
+  "openSource": true,
+  "githubUrl": "https://github.com/GoMatiQ-inc/matiq-walkthru",
+  "license": "SEE LICENSE IN LICENSE"
+}

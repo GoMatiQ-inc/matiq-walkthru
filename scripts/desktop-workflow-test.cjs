@@ -3,7 +3,7 @@ const {capture,captureTree,verifyStopped}=require('@matiq-solutions/sdk/fixture-
 const C=require('../src/capture.cjs'),P=require('../src/project.cjs'),root=path.join(__dirname,'..');
 async function main(){
  require('./native-test-isolation.cjs').assertNativeTestIsolation();assert.equal(process.platform,'darwin');
- const temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'copycat-desktop-workflow-'))),program=process.env.GUIDES_WORKFLOW_HELPER||path.join(root,'native/guides-capture');
+ const temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'walkthru-desktop-workflow-'))),program=process.env.GUIDES_WORKFLOW_HELPER||path.join(root,'native/guides-capture');
  const actualApp=process.env.GUIDES_WORKFLOW_APP==='1';let launched,editor,appOwned=[],guideFile,browserVersion,browserChild,browser,browserOwned=[],browserCrashOwned=[];
  let fixture,helper,textedit,textEditPID,fixtureOwned=[],helperOwned=[],project=C.begin(P.create(),'desktop'),proof,failure=null,primary=null;
  const timer=setTimeout(()=>{for(const child of [helper,fixture,launched?.app?.process(),browserChild])if(child?.exitCode===null)child.kill('SIGTERM');},240000);

@@ -290,6 +290,8 @@ exports.activate = async host => {
   return {
     status:toolStatus,
     stopAndSave,
+    openSettings:async()=>{await host.view.webContents.executeJavaScript('window.matiqFactoryApp?.openSettings?.()');},
+    navigate:async section=>{await host.view.webContents.executeJavaScript('window.matiqFactoryApp?.navigate?.('+JSON.stringify(String(section||'library'))+')');},
     async dispose(){
       if(disposed)return;
       if(working)throw Error('Wait for the current save or native dialog to finish, then retry closing Walkthru.');

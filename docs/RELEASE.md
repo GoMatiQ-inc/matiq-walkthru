@@ -10,7 +10,7 @@ Run `npm ci --no-audit --no-fund`. With the existing company signing credentials
 
 The output app is `dist/mac-arm64/MatiQ Walkthru.app`. Both native helpers are extra resources in that same app. `npm run verify:release` checks company signatures, hardened runtime, helper signatures, safe entitlements, stapled tickets, Gatekeeper and the app extracted from the ZIP. It writes compact `dist/mac-signature.json` with exact source and artifact hashes.
 
-With the existing tool signing key loaded through the protected launcher, run `npm run tool:package`. This invokes SDK `pack-app --extra native` on the same already-built app resources, producing `MatiQ-Copycat-VERSION-darwin-arm64.mqt` and matching `.mqt.release.json`. The signed metadata's URL names the intended immutable version release; it is not evidence that the release exists or is available.
+With the existing tool signing key loaded through the protected launcher, run `npm run tool:package`. This invokes SDK `pack-app --extra native` on the same already-built app resources, producing `MatiQ-Walkthru-VERSION-darwin-arm64.mqt` and matching `.mqt.release.json`. The signed metadata's URL names the intended immutable version release; it is not evidence that the release exists or is available.
 
 ## Qualification and publication
 

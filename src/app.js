@@ -1,6 +1,129 @@
 import {mountSetup} from '../node_modules/@matiq-solutions/shell/setup.mjs';
 import {render} from './render.mjs';
 const $=id=>document.getElementById(id),request=(name,args)=>window.guides.request(name,args);
+
+function resolveFactoryTheme(){
+  const q=new URLSearchParams(location.search).get('theme');
+  if(q==='dark'||q==='light')return q;
+  const attr=document.documentElement.dataset.theme;
+  if(attr==='dark'||attr==='light')return attr;
+  if(document.body.hasAttribute('data-mf-dark-theme'))return 'dark';
+  return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+}
+function syncBrandWordmark(theme){
+  const img=document.querySelector('.brand img.brand-wordmark');
+  if(!img)return;
+  const src1x=img.getAttribute(theme==='dark'?'data-logo-dark':'data-logo-light');
+  const src2x=img.getAttribute(theme==='dark'?'data-logo-dark-2x':'data-logo-light-2x');
+  if(src1x&&img.getAttribute('src')!==src1x)img.setAttribute('src',src1x);
+  if(src1x&&src2x)img.setAttribute('srcset',src1x+' 1x, '+src2x+' 2x');
+}
+function applyFactoryTheme(theme){
+  const next=theme==='dark'?'dark':'light';
+  document.documentElement.dataset.theme=next;
+  document.body.toggleAttribute('data-mf-dark-theme',next==='dark');
+  syncBrandWordmark(next);
+  try{
+    const tokens=window.matiq?.theme?.getTokens?.();
+    if(tokens&&typeof tokens==='object'){
+      for(const [k,v] of Object.entries(tokens)){
+        if(k.startsWith('--')&&typeof v==='string')document.documentElement.style.setProperty(k,v);
+      }
+    }
+  }catch{}
+}
+applyFactoryTheme(resolveFactoryTheme());
+if(window.matchMedia){
+  const mq=window.matchMedia('(prefers-color-scheme: dark)');
+  mq.addEventListener?.('change',()=>{
+    const q=new URLSearchParams(location.search).get('theme');
+    if(q!=='dark'&&q!=='light')applyFactoryTheme(mq.matches?'dark':'light');
+  });
+}
+function setNavActive(activeId){
+  for(const id of ['library-nav','privacy-nav','settings-nav']){
+    const btn=$(id);
+    if(!btn)continue;
+    const isActive=id===activeId;
+    btn.classList.toggle('active',isActive);
+    if(isActive)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+  }
+}
+function renderSettingsPanel(){
+  const container=$('settings-summary');
+  if(!container)return;
+  container.replaceChildren();
+  const values=setupState?.values||{};
+  const cards=[
+    {
+      title:'Setup & permissions',
+      body:'Screen Recording and Accessibility are verified locally before capture starts. No keystrokes or field values are read.',
+      status:setupState?.completed?'Verified & ready':'Setup review required',
+      tone:setupState?.completed?'ok':'warn'
+    },
+    {
+      title:'Capture scope',
+      body:'Choose full desktop workflow capture or explicit single-window selection.',
+      status:values.capture==='window'?'Selected desktop window':'Desktop workflow',
+      tone:'neutral'
+    },
+    {
+      title:'Optional browser bridge',
+      body:'Connect the Chrome, Edge, or Firefox companion extension for browser tab workflow context.',
+      status:bridgeStatus?.connected?'Connected':bridgeStatus?'Enabled (awaiting browser)':'Disabled',
+      tone:bridgeStatus?.connected?'ok':'neutral'
+    },
+    {
+      title:'Local storage & exports',
+      body:'Guides stay on this device as .mqguide packages with self-contained HTML, Markdown, PDF, and sanitized sharing exports.',
+      status:rows.length+' saved guide'+(rows.length===1?'':'s'),
+      tone:'ok'
+    }
+  ];
+  for(const card of cards){
+    const el=document.createElement('article');
+    el.className='setting-card';
+    const h=document.createElement('h3');h.textContent=card.title;
+    const p=document.createElement('p');p.textContent=card.body;
+    const s=document.createElement('span');s.className='setting-status';s.dataset.tone=card.tone;s.textContent=card.status;
+    el.append(h,p,s);
+    container.append(el);
+  }
+}
+function navigateSection(section){
+  if(section==='settings'){
+    $('library').hidden=true;$('editor').hidden=true;$('privacy').hidden=true;$('settings').hidden=false;
+    setNavActive('settings-nav');
+    renderSettingsPanel();
+  }else if(section==='privacy'){
+    $('settings').hidden=true;$('privacy').hidden=false;
+    setNavActive('privacy-nav');
+  }else{
+    $('settings').hidden=true;$('privacy').hidden=true;
+    $('library').hidden=Boolean(project);$('editor').hidden=!project;
+    setNavActive('library-nav');
+  }
+}
+function requestedSection(){
+  const params=new URLSearchParams(location.search);
+  const q=(params.get('page')||params.get('view')||'').toLowerCase();
+  if(['settings','privacy','library'].includes(q))return q;
+  const h=location.hash.replace(/^#\/?/,'').toLowerCase();
+  if(['settings','privacy','library'].includes(h))return h;
+  return null;
+}
+window.addEventListener('message',event=>{
+  const data=event?.data;
+  if(!data||typeof data!=='object')return;
+  if(data.type==='matiq:open-settings')navigateSection('settings');
+  else if(data.type==='matiq:navigate'&&['settings','privacy','library'].includes(String(data.page||'').toLowerCase()))navigateSection(String(data.page).toLowerCase());
+  else if(data.type==='matiq:theme'&&(data.theme==='dark'||data.theme==='light'))applyFactoryTheme(data.theme);
+});
+window.addEventListener('hashchange',()=>{
+  const s=requestedSection();
+  if(s)navigateSection(s);
+});
+
 let checkedSteps=new Set(),previewObserver=null,setupController=null,setupState=null;
 let updateState={enabled:false},captureStatus=null,desktopStatus=null,bridgeStatus=null,project=null,selected=null,rows=[],past=[],future=[],generation=0,editVersion=0,modelRevision=-1,reviewedRevision=null,exportCleanup=false,busy=false,draftTimer=null,draftWrite=null;
 window.guidesDispose=()=>{clearTimeout(draftTimer);previewObserver?.disconnect();};
@@ -87,7 +210,7 @@ $('search').oninput=drawLibrary;
 $('new').onclick=()=>run(async()=>accept(await request('new')));
 $('import').onclick=()=>run(async()=>accept(await request('import')));
 $('save').onclick=()=>run(async()=>{const version=editVersion;clearTimeout(draftTimer);state('Saving');try{await draftWrite;const result=await request('save',clone(project));if(editVersion===version){modelRevision=Math.max(modelRevision,result.revision??modelRevision);window.guidesDirty=false;state('Saved');message(result.error);}else state('Unsaved');}catch(error){state('Failed to save');throw error;}});
-$('back').onclick=$('library-nav').onclick=()=>run(async()=>{if(window.guidesDirty)throw Error('Save your guide before returning to the library.');await list();project=null;selected=null;draw();});
+$('back').onclick=$('library-nav').onclick=()=>run(async()=>{if(window.guidesDirty)throw Error('Save your guide before returning to the library.');await list();project=null;selected=null;$('settings').hidden=true;$('privacy').hidden=true;setNavActive('library-nav');draw();});
 $('privacy-inline').onclick=$('privacy-nav').onclick=()=>{$('privacy').hidden=!$('privacy').hidden;};
 $('duplicate-guide').onclick=()=>run(async()=>{await request('duplicate');message('Saved copy added to your library.');});
 $('delete-guide').onclick=()=>run(async()=>{accept(await request('delete'));await list();});
@@ -135,9 +258,22 @@ $('desktop-start').onclick=()=>run(async()=>accept(await request('desktop-start'
 for(const command of ['pause','resume','stop','cancel'])$('capture-'+command).onclick=()=>run(async()=>accept(await request('capture-control',command)));
 await run(async()=>{accept(await request('state'));await list();});
 
-$('settings-nav').onclick=()=>{$('library').hidden=true;$('editor').hidden=true;$('privacy').hidden=true;$('settings').hidden=false;};
+$('settings-nav').onclick=()=>navigateSection('settings');
 const setupRequest=(command,args={})=>request('setup',{command,...args});
 const definition=await setupRequest('state');
 const steps=definition.steps.map(step=>({...step,body:step.body.replaceAll('{app}',definition.applicationName),...(step.help?{help:step.help.replaceAll('{app}',definition.applicationName)}:{})}));
 setupController=await mountSetup({name:'Walkthru',steps,api:{read:()=>setupRequest('state'),review:(id,value)=>setupRequest('review',{id,value}),check:id=>setupRequest('check',{id}),progress:step=>setupRequest('progress',{step}),complete:()=>setupRequest('complete'),reopen:()=>setupRequest('reopen')},onComplete:async()=>{accept(await request('state'));await list();}});
 $('review-setup').onclick=()=>setupController.open().catch(message);
+
+
+window.matiqFactoryApp=Object.freeze({
+  id:'com.matiq.guides',
+  openSettings:()=>navigateSection('settings'),
+  navigate:section=>navigateSection(section),
+  setTheme:theme=>applyFactoryTheme(theme),
+  getTheme:()=>document.documentElement.dataset.theme||resolveFactoryTheme(),
+  openSetup:()=>setupController?.open().catch(message),
+});
+renderSettingsPanel();
+const initialSection=requestedSection();
+if(initialSection)navigateSection(initialSection);

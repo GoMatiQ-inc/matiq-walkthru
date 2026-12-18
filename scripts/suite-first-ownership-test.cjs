@@ -6,7 +6,7 @@ const root=path.join(__dirname,'..'),hash=bytes=>createHash('sha256').update(byt
 async function main(){
  require('./native-test-isolation.cjs').assertNativeTestIsolation();
  assert.ok(process.env.GUIDES_EXECUTABLE_PATH&&process.env.GUIDES_SUITE_EXECUTABLE_PATH&&process.env.GUIDES_MIXED_PROJECT,'Supply both released signed forms and a real captured mixed project.');
- const temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'copycat-suite-first-'))),lease=path.join(os.homedir(),'Library/Application Support/MatiQ Solutions/tool-locks/com.matiq.guides.json'),descriptor=path.join(os.homedir(),'Library/Application Support/MatiQ Solutions/Guides Bridge/active.json');
+ const temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'walkthru-suite-first-'))),lease=path.join(os.homedir(),'Library/Application Support/MatiQ Solutions/tool-locks/com.matiq.guides.json'),descriptor=path.join(os.homedir(),'Library/Application Support/MatiQ Solutions/Guides Bridge/active.json');
  let suite,standalone,refused,refusedOwned,proof;
  const watchdog=setTimeout(()=>{for(const child of [suite?.app?.process(),standalone?.app?.process(),refused])if(child?.exitCode===null)child.kill('SIGTERM');},90000);
  async function close(value){if(!value?.app)return;const app=value.app,owned=captureTree(capture(app.process()));if(app.process().exitCode===null){const exited=once(app.process(),'exit');await app.evaluate(({app})=>{setTimeout(()=>app.quit(),50);});await exited;}await cleanupDesktop({app,owned});value.app=null;}

@@ -41,10 +41,10 @@ async function main(){
  }
  function checkArchive(commit){const asar=require('node:module').createRequire(require.resolve('@matiq-solutions/sdk'))('@electron/asar');asar.uncache(archive);for(const file of execFileSync('git',['ls-tree','-r','--name-only',commit,'--','src','matiq-tool.json'],{cwd:root,encoding:'utf8'}).trim().split('\n'))assert.ok(asar.extractFile(archive,file).equals(execFileSync('git',['show',commit+':'+file],{cwd:root})),'Installed source differs from its signed candidate: '+file);}
  try{
-  const zipName='MatiQ-Copycat-'+next.version+'-mac-arm64.zip',zip=path.join(successor,zipName),zipBytes=await fs.stat(zip);
-  for(const [directory,candidate]of [[baseline,old],[successor,next]]){const name='MatiQ-Copycat-'+candidate.version+'-mac-arm64.zip',bytes=await fs.readFile(path.join(directory,name));assert.equal(hash(bytes),candidate.artifacts[name].sha256);}
+  const zipName='MatiQ-Walkthru-'+next.version+'-mac-arm64.zip',zip=path.join(successor,zipName),zipBytes=await fs.stat(zip);
+  for(const [directory,candidate]of [[baseline,old],[successor,next]]){const name='MatiQ-Walkthru-'+candidate.version+'-mac-arm64.zip',bytes=await fs.readFile(path.join(directory,name));assert.equal(hash(bytes),candidate.artifacts[name].sha256);}
   const metadata=require('js-yaml').load(await fs.readFile(path.join(successor,'latest-mac.yml'),'utf8'));require('../src/standalone-updates.cjs').releaseSummary(metadata);
-  execFileSync('/usr/bin/ditto',['-x','-k',path.join(baseline,'MatiQ-Copycat-'+old.version+'-mac-arm64.zip'),temporary],{timeout:120000,stdio:'pipe'});execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',bundle],{timeout:60000,stdio:'pipe'});execFileSync('/usr/sbin/spctl',['--assess','--type','execute',bundle],{timeout:60000,stdio:'pipe'});checkArchive(old.commit);const beforeApp=hash(await fs.readFile(archive));
+  execFileSync('/usr/bin/ditto',['-x','-k',path.join(baseline,'MatiQ-Walkthru-'+old.version+'-mac-arm64.zip'),temporary],{timeout:120000,stdio:'pipe'});execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',bundle],{timeout:60000,stdio:'pipe'});execFileSync('/usr/sbin/spctl',['--assess','--type','execute',bundle],{timeout:60000,stdio:'pipe'});checkArchive(old.commit);const beforeApp=hash(await fs.readFile(archive));
   if(!released){
   server=http.createServer((request,response)=>{
    if(/^https?:/.test(request.url)){externalRequests++;response.writeHead(502);response.end();return;}actualRequests++;if(request.method!=='GET'||'x-user-staging-id' in request.headers){trafficError='Unexpected update method or rollout identifier.';response.writeHead(400);response.end();return;}

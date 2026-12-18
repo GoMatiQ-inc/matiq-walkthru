@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),vm=require('node:vm');
 const {createRequire}=require('node:module');
 for(const scope of ['desktop-workflow','desktop-start'])test(scope+': denied startup preserves the guide and permits normal suite shutdown',async t=>{
- const root=await fs.mkdtemp(path.join(os.tmpdir(),'copycat-denied-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'walkthru-denied-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  const toolFile=path.join(__dirname,'../src/tool.cjs'),load=createRequire(toolFile),module={exports:{}};let request;
  const electron={app:{getName:()=> 'MatiQ Solutions'},dialog:{showMessageBox:async()=>({response:1})},BrowserWindow:class{},nativeImage:{}};
  let denied=true;const desktop={permissions:async()=>({screen:true,accessibility:true}),list:async()=>[{id:42,pid:24,application:'Fixture',title:'Owned fixture'}],start:async()=>{if(denied)throw Error('Screen Recording permission is required.');return {stop:async()=>{}};}};

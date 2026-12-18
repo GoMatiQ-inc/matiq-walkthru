@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),vm=require('node:vm');
 const {createRequire}=require('node:module');
 test('Walkthru confirmed Quit drains a pending captured step and saves; failed final save remains retryable',{timeout:10000},async t=>{
- const root=await fs.mkdtemp(path.join(os.tmpdir(),'copycat-quit-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'walkthru-quit-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  const toolFile=path.join(__dirname,'../src/tool.cjs'),load=createRequire(toolFile),module={exports:{}};
  let request,deliver,stopped=false,release,held,hold=true,failStop=false;
  const P=load('./project.cjs'),atomic=P.atomicWrite;

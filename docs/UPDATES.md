@@ -32,4 +32,4 @@ Reproduce under the authorized native storage guard with GUIDES_UPDATE_BASELINE_
 
 ## Walkthru product rename
 
-MatiQ Walkthru is the same tool previously named MatiQ Copycat. The repository is now `GoMatiQ-inc/matiq-walkthru`. Tool/application IDs, project format, integration identities and the existing MatiQ Guides data directory remain unchanged. Existing guides need no migration. Release archives retain the `MatiQ-Copycat-` filename prefix so installed updaters continue to validate them; app and Marketplace display names use MatiQ Walkthru. The rename retains the released 0.1.24 SDK/runtime/shell 0.1.7 pins.
+MatiQ Walkthru lives in `GoMatiQ-inc/matiq-walkthru`. Tool/application IDs (`com.matiq.guides`), project format, integration identities, and the existing MatiQ Guides data directory remain stable across updates. Release archives use the `MatiQ-Walkthru-` filename prefix, and app and Marketplace display names use MatiQ Walkthru.

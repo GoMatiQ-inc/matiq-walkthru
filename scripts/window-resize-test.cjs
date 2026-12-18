@@ -3,7 +3,7 @@ const {launchPackagedGuides}=require('./packaged-browser-app.cjs'),{capture,capt
 const root=path.join(__dirname,'..');
 async function main(){
  require('./native-test-isolation.cjs').assertNativeTestIsolation();assert.equal(process.env.GUIDES_TEST_WINDOW_RESIZE,'1','Enable the controlled painted-button resize fixture.');const scaling=process.env.GUIDES_TEST_DISPLAY_SCALE==='1';
- const temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'copycat-window-resize-')));let fixture,launched,owned=[],fixtureOwned=[],proof;
+ const temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'walkthru-window-resize-')));let fixture,launched,owned=[],fixtureOwned=[],proof;
  const watchdog=setTimeout(()=>{for(const child of [fixture,launched?.app?.process()])if(child?.exitCode===null)child.kill('SIGTERM');},scaling?180000:120000);
  const events=[];let tail='';const write=command=>fixture.stdin.write(command+'\n');
  async function next(type){for(let i=0;i<(type==='display-restored'?600:200);i++){const at=events.findIndex(e=>e.type===type);if(at>=0)return events.splice(at,1)[0];await new Promise(r=>setTimeout(r,50));}throw Error('The actual resize fixture did not emit '+type);}

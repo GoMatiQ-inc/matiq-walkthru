@@ -64,7 +64,8 @@
       "LICENSE",
       "NOTICE",
       "docs/*.md",
-      "extension/identities.json"
+      "extension/identities.json",
+      "matiq-app.json"
     ],
     "directories": {
       "output": "dist"

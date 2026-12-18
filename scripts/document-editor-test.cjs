@@ -1,7 +1,7 @@
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
 const {capture,captureTree}=require('@matiq-solutions/sdk/fixture-lifecycle.cjs'),{cleanupDesktop}=require('@matiq-solutions/sdk/fixture-cleanup.cjs');
 async function main(){
- require('./native-test-isolation.cjs').assertNativeTestIsolation();const root=path.join(__dirname,'..'),temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'copycat-document-editor-')));let app,owned=[];
+ require('./native-test-isolation.cjs').assertNativeTestIsolation();const root=path.join(__dirname,'..'),temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'walkthru-document-editor-')));let app,owned=[];
  const watchdog=setTimeout(()=>{if(app?.process().exitCode===null)app.process().kill('SIGTERM');},90000);
  try{
   app=await require('playwright')._electron.launch({args:[path.join(root,'test/fixture-main.cjs'),root,path.join(temporary,'profile')],timeout:20000});owned=captureTree(capture(app.process()));const page=await app.firstWindow();page.setDefaultTimeout(10000);
@@ -16,7 +16,7 @@ async function main(){
   await page.getByRole('checkbox',{name:'Select step 2',exact:true}).check();await page.getByRole('checkbox',{name:'Select step 4',exact:true}).check();await page.locator('#selection-copy').click();let value=await model();assert.equal(value.guide.steps.length,6);assert.deepEqual(value.guide.steps.slice(-2).map(s=>s.instruction),['Review the options','Save changes']);const copies=value.guide.steps.slice(-2).map(s=>s.id);assert.ok(copies.every(id=>!original.includes(id)));
   await page.locator('#selection-up').click();assert.deepEqual((await model()).guide.steps.slice(3,5).map(s=>s.id),copies);await page.locator('#selection-delete').click();assert.equal((await model()).guide.steps.length,4);await page.locator('#undo').click();assert.equal((await model()).guide.steps.length,6);await page.locator('#redo').click();assert.equal((await model()).guide.steps.length,4);
   await page.locator('#save').click();await page.waitForFunction(()=>document.querySelector('#save-state').textContent==='Saved');const saved=await model();assert.equal(saved.guide.steps[0].id,original[0]);assert.equal(saved.guide.steps[2].id,original[1]);assert.equal(saved.guide.steps[3].id,original[2]);
-  if(process.env.COPYCAT_UI_SCREENSHOT){await page.getByRole('button',{name:'Edit step 1',exact:true}).click();await page.locator('.document-step').first().scrollIntoViewIfNeeded();await page.screenshot({path:process.env.COPYCAT_UI_SCREENSHOT});}
+  if(process.env.WALKTHRU_UI_SCREENSHOT){await page.getByRole('button',{name:'Edit step 1',exact:true}).click();await page.locator('.document-step').first().scrollIntoViewIfNeeded();await page.screenshot({path:process.env.WALKTHRU_UI_SCREENSHOT});}
   console.log(JSON.stringify({result:'passed',scope:'SDK development only',checks:['inline instruction editing','insertion between steps','noncontiguous multi-selection','ordered bulk duplication with stable identities','bulk move/delete/undo/redo','flattened redactions in document previews','local save']}));
  }finally{await cleanupDesktop({app,owned,temporary,watchdog});}
 }

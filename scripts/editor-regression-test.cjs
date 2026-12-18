@@ -1,7 +1,7 @@
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
 const {capture,captureTree}=require('@matiq-solutions/sdk/fixture-lifecycle.cjs'),{cleanupDesktop}=require('@matiq-solutions/sdk/fixture-cleanup.cjs');
 async function main(){
- require('./native-test-isolation.cjs').assertNativeTestIsolation();const root=path.join(__dirname,'..'),temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'copycat-editor-')));let app,owned=[],launched;
+ require('./native-test-isolation.cjs').assertNativeTestIsolation();const root=path.join(__dirname,'..'),temporary=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'walkthru-editor-')));let app,owned=[],launched;
  const watchdog=setTimeout(()=>{if(app?.process().exitCode===null)app.process().kill('SIGTERM');},90000);
  try{
   if(process.env.GUIDES_EXECUTABLE_PATH||process.env.GUIDES_SUITE_EXECUTABLE_PATH){launched=await require('./packaged-browser-app.cjs').launchPackagedGuides({root,profile:path.join(temporary,'profile')});app=launched.app;}
@@ -19,7 +19,7 @@ async function main(){
   await page.locator('#undo').click();await page.waitForFunction(()=>document.querySelector('#steps').children.length===2);assert.equal(await page.locator('#instruction').inputValue(),'Save changes','Undo restores the deleted step and its selection.');
   await page.locator('#redo').click();assert.equal(await page.locator('#steps li').count(),1);
   await page.locator('#add-step').click();assert.equal(await page.locator('#redo').isDisabled(),true,'A new edit invalidates redo.');
-  if(process.env.COPYCAT_UI_SCREENSHOT){await page.screenshot({path:process.env.COPYCAT_UI_SCREENSHOT});}
+  if(process.env.WALKTHRU_UI_SCREENSHOT){await page.screenshot({path:process.env.WALKTHRU_UI_SCREENSHOT});}
   await page.locator('#title').fill('Unsaved title');if(await page.locator('.guide-menu').count())await page.locator('.guide-menu summary').click();await page.locator('#delete-guide').click();await page.waitForFunction(()=>!document.querySelector('#library').hidden);
   assert.equal(await page.locator('#guide-list .guide-card').count(),0,'Confirmed Delete guide must remove saved and unsaved work.');
   console.log(JSON.stringify({result:'passed',form:launched?(launched.suite?'signed suite':'signed standalone'):'SDK development',checks:['delete step','undo','redo','save plus background state update preserves history','new edit invalidates redo','confirmed guide deletion with unsaved edits']}));

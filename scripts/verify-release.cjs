@@ -24,7 +24,7 @@ async function main(){
   assert.equal(run('/usr/libexec/PlistBuddy',['-c','Print :CFBundleShortVersionString',plist]).trim(),version);
  }
  const bundle=path.join(output,'mac-arm64/MatiQ Walkthru.app');await application(bundle);
- const zip='MatiQ-Copycat-'+version+'-mac-arm64.zip',dmg='MatiQ-Copycat-'+version+'-mac-arm64.dmg',stage=await fs.mkdtemp(path.join(os.tmpdir(),'guides-verify-zip-'));
+ const zip='MatiQ-Walkthru-'+version+'-mac-arm64.zip',dmg='MatiQ-Walkthru-'+version+'-mac-arm64.dmg',stage=await fs.mkdtemp(path.join(os.tmpdir(),'guides-verify-zip-'));
  try{run('/usr/bin/ditto',['-x','-k',path.join(output,zip),stage]);await application(path.join(stage,'MatiQ Walkthru.app'));}finally{await fs.rm(stage,{recursive:true,force:true});}
  run('/usr/bin/codesign',['--verify','--strict',path.join(output,dmg)]);
  run('/usr/bin/xcrun',['stapler','validate','-q',path.join(output,dmg)]);
